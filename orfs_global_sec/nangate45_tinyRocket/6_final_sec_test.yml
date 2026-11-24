@@ -1,0 +1,14 @@
+format: verilog
+verification: sec
+sec_engine: pdr
+input_paths:
+  - ./1_synth_lec.v
+  - ./6_final_lec.v
+liberty_files:
+ - ./NangateOpenCellLibrary_typical.lib
+ - ./fakeram45_1024x32.lib
+ - ./fakeram45_64x32.lib
+set_as_boundary:
+  - ["dcache\\/data.data_arrays_0.data_arrays_0_ext.mem", "dcache\\/data.data_arrays_0.data_arrays_0_ext.mem"]
+  - ["frontend\\/icache.data_arrays_0.data_arrays_0_0_ext.mem", "frontend\\/icache.data_arrays_0.data_arrays_0_0_ext.mem"]
+log_file: ./6_final_sec_check.log

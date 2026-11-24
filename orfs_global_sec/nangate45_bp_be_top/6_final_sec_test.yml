@@ -1,0 +1,23 @@
+format: verilog
+verification: sec
+sec_engine: pdr
+input_paths:
+  - ./1_synth_lec.v
+  - ./6_final_lec.v
+liberty_files:
+ - ./NangateOpenCellLibrary_typical.lib
+ - ./fakeram45_512x64.lib
+ - ./fakeram45_64x15.lib
+ - ./fakeram45_64x96.lib
+set_as_boundary:
+  - ["be_mmu.dcache\\/data_mem_0__data_mem.macro_mem\\/mem", "be_mmu.dcache\\/data_mem_0__data_mem.macro_mem\\/mem"]
+  - ["be_mmu.dcache\\/data_mem_1__data_mem.macro_mem\\/mem", "be_mmu.dcache\\/data_mem_1__data_mem.macro_mem\\/mem"]
+  - ["be_mmu.dcache\\/data_mem_2__data_mem.macro_mem\\/mem", "be_mmu.dcache\\/data_mem_2__data_mem.macro_mem\\/mem"]
+  - ["be_mmu.dcache\\/data_mem_3__data_mem.macro_mem\\/mem", "be_mmu.dcache\\/data_mem_3__data_mem.macro_mem\\/mem"]
+  - ["be_mmu.dcache\\/data_mem_4__data_mem.macro_mem\\/mem", "be_mmu.dcache\\/data_mem_4__data_mem.macro_mem\\/mem"]
+  - ["be_mmu.dcache\\/data_mem_5__data_mem.macro_mem\\/mem", "be_mmu.dcache\\/data_mem_5__data_mem.macro_mem\\/mem"]
+  - ["be_mmu.dcache\\/data_mem_6__data_mem.macro_mem\\/mem", "be_mmu.dcache\\/data_mem_6__data_mem.macro_mem\\/mem"]
+  - ["be_mmu.dcache\\/data_mem_7__data_mem.macro_mem\\/mem", "be_mmu.dcache\\/data_mem_7__data_mem.macro_mem\\/mem"]
+  - ["be_mmu.dcache\\/stat_mem.macro_mem.mem", "be_mmu.dcache\\/stat_mem.macro_mem.mem"]
+  - ["be_mmu.dcache\\/tag_mem.macro_mem\\/mem", "be_mmu.dcache\\/tag_mem.macro_mem\\/mem"]
+log_file: ./6_final_sec_check.log

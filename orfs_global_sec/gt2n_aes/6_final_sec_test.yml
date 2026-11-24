@@ -1,0 +1,18 @@
+format: verilog
+verification: sec
+sec_engine: pdr
+input_paths:
+  - ./1_synth_lec.v
+  - ./6_final_lec.v
+liberty_files:
+ - ./gt2_6t_w31_lvt_tt_0p7v25c.lib
+ - ./gt2_6t_w31_hvt_tt_0p7v25c.lib
+ - ./gt2_6t_w31_svt_tt_0p7v25c.lib
+ - ./gt2_6t_w31_ulvt_tt_0p7v25c.lib
+ - ./gt2_6t_w31_elvt_tt_0p7v25c.lib
+ - ./gt2_6t_w13_lvt_tt_0p7v25c.lib
+ - ./gt2_6t_w13_hvt_tt_0p7v25c.lib
+ - ./gt2_6t_w13_svt_tt_0p7v25c.lib
+ - ./gt2_6t_w13_ulvt_tt_0p7v25c.lib
+ - ./gt2_6t_w13_elvt_tt_0p7v25c.lib
+log_file: ./6_final_sec_check.log

@@ -1,0 +1,9 @@
+format: verilog
+verification: sec
+sec_engine: pdr
+input_paths:
+  - ./1_synth_lec.v
+  - ./6_final_lec.v
+liberty_files:
+ - ./sg13g2_stdcell_typ_1p20V_25C.lib
+log_file: ./6_final_sec_check.log

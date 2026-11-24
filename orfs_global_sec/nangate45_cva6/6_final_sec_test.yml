@@ -1,0 +1,13 @@
+format: verilog
+verification: sec
+sec_engine: pdr
+input_paths:
+  - ./1_synth_lec.v
+  - ./6_final_lec.v
+liberty_files:
+ - ./NangateOpenCellLibrary_typical.lib
+ - ./fakeram45_64x256.lib
+ - ./fakeram45_128x64.lib
+ - ./fakeram45_64x28.lib
+ - ./fakeram45_64x25.lib
+log_file: ./6_final_sec_check.log

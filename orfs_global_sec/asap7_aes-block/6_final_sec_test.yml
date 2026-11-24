@@ -1,0 +1,37 @@
+format: verilog
+verification: sec
+sec_engine: pdr
+input_paths:
+  - ./1_synth_lec.v
+  - ./6_final_lec.v
+liberty_files:
+ - ./asap7sc7p5t_AO_RVT_FF_nldm_211120.lib.gz
+ - ./asap7sc7p5t_INVBUF_RVT_FF_nldm_220122.lib.gz
+ - ./asap7sc7p5t_OA_RVT_FF_nldm_211120.lib.gz
+ - ./asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz
+ - ./asap7sc7p5t_SEQ_RVT_FF_nldm_220123.lib
+ - ./aes_rcon_typ.lib
+ - ./aes_sbox_typ.lib
+set_as_boundary:
+  - ["u0\\/r0", "u0\\/r0"]
+  - ["u0\\/u0", "u0\\/u0"]
+  - ["u0\\/u1", "u0\\/u1"]
+  - ["u0\\/u2", "u0\\/u2"]
+  - ["u0\\/u3", "u0\\/u3"]
+  - ["us00", "us00"]
+  - ["us01", "us01"]
+  - ["us02", "us02"]
+  - ["us03", "us03"]
+  - ["us10", "us10"]
+  - ["us11", "us11"]
+  - ["us12", "us12"]
+  - ["us13", "us13"]
+  - ["us20", "us20"]
+  - ["us21", "us21"]
+  - ["us22", "us22"]
+  - ["us23", "us23"]
+  - ["us30", "us30"]
+  - ["us31", "us31"]
+  - ["us32", "us32"]
+  - ["us33", "us33"]
+log_file: ./6_final_sec_check.log
