@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -61689,6 +61689,10 @@
+  wire \be_mmu.dcache/net13224 ;
+  wire net13225;
+ 
++ // Negative SEC test: fe_cmd_v_o is inverted.
++ wire kf_negative_orig_driver;
++ INV_X1 kf_negative_inverter (.A(kf_negative_orig_driver),
++    .ZN(fe_cmd_v_o));
+  INV_X2 _1743_ (.A(net2384),
+     .ZN(_1528_));
+  NOR2_X1 _1745_ (.A1(net10396),
+@@ -255842,7 +255846,7 @@
+  BUF_X1 output2381 (.A(net2379),
+     .Z(fe_cmd_o[9]));
+  BUF_X1 output2382 (.A(net2380),
+-    .Z(fe_cmd_v_o));
++    .Z(kf_negative_orig_driver));
+  BUF_X1 output2383 (.A(net2381),
+     .Z(fe_queue_clr_o));
+  BUF_X1 output2384 (.A(net2382),

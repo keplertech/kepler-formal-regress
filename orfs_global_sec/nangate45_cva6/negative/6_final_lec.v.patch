@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -110823,6 +110823,10 @@
+  wire net59736;
+  wire net59737;
+ 
++ // Negative SEC test: cvxif_req_o[256] is inverted.
++ wire kf_negative_orig_driver;
++ INV_X1 kf_negative_inverter (.A(kf_negative_orig_driver),
++    .ZN(cvxif_req_o[256]));
+  \ALU_32_0_4_0_32_unused_CO[30:0]_X_Y_HAN_CARLSON  _085245_ (.A({_011020_,
+     _011020_,
+     _011020_,
+@@ -411867,7 +411871,7 @@
+  BUF_X1 output1307 (.A(net1339),
+     .Z(cvxif_req_o[255]));
+  BUF_X1 output1308 (.A(net1340),
+-    .Z(cvxif_req_o[256]));
++    .Z(kf_negative_orig_driver));
+  BUF_X1 output1309 (.A(net1182),
+     .Z(cvxif_req_o[25]));
+  BUF_X1 output1310 (.A(net1183),

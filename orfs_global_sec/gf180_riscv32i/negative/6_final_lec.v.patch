@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -6476,6 +6476,10 @@
+  wire net1035;
+  wire net1041;
+ 
++ // Negative SEC test: memread is inverted.
++ wire kf_negative_orig_driver;
++ gf180mcu_fd_sc_mcu9t5v0__inv_1 kf_negative_inverter (.I(kf_negative_orig_driver),
++    .ZN(memread));
+  gf180mcu_fd_sc_mcu9t5v0__addh_1 _05629_ (.A(net108),
+     .B(_02572_),
+     .CO(_00000_),
+@@ -28752,7 +28756,7 @@
+  gf180mcu_fd_sc_mcu9t5v0__buf_2 output100 (.I(net100),
+     .Z(aluout[9]));
+  gf180mcu_fd_sc_mcu9t5v0__buf_2 output101 (.I(net101),
+-    .Z(memread));
++    .Z(kf_negative_orig_driver));
+  gf180mcu_fd_sc_mcu9t5v0__buf_2 output102 (.I(net102),
+     .Z(memwrite));
+  gf180mcu_fd_sc_mcu9t5v0__buf_2 output103 (.I(net103),

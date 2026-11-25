@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -622,6 +622,10 @@
+  wire clknet_4_14_0_clock;
+  wire clknet_4_15_0_clock;
+ 
++ // Negative SEC test: io_cmd_payload_read is inverted.
++ wire kf_negative_orig_driver;
++ sg13g2_inv_1 kf_negative_inverter (.A(kf_negative_orig_driver),
++    .Y(io_cmd_payload_read));
+  sg13g2_inv_1 _375_ (.Y(_076_),
+     .A(filter_scl));
+  sg13g2_nand3_1 _376_ (.B(ctrl_transmission),
+@@ -2334,7 +2338,7 @@
+  sg13g2_buf_1 output140 (.A(net139),
+     .X(io_cmd_payload_data[7]));
+  sg13g2_buf_1 output141 (.A(net140),
+-    .X(io_cmd_payload_read));
++    .X(kf_negative_orig_driver));
+  sg13g2_buf_1 output142 (.A(net141),
+     .X(io_cmd_payload_reg));
+  sg13g2_buf_1 output143 (.A(net142),

@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -32994,6 +32994,10 @@
+  wire net12224;
+  wire net12288;
+ 
++ // Negative SEC test: qnt_cnt[5] is inverted.
++ wire kf_negative_orig_driver;
++ sky130_fd_sc_hs__inv_1 kf_negative_inverter (.A(kf_negative_orig_driver),
++    .Y(qnt_cnt[5]));
+  ALU_25_0_20_0_25_unused_CO_X_HAN_CARLSON _28553_ (.A({_18039_,
+     _18040_,
+     _18041_,
+@@ -115786,7 +115790,7 @@
+  sky130_fd_sc_hs__buf_1 output936 (.A(net1385),
+     .X(qnt_cnt[4]));
+  sky130_fd_sc_hs__buf_1 output937 (.A(net1386),
+-    .X(qnt_cnt[5]));
++    .X(kf_negative_orig_driver));
+  sky130_fd_sc_hs__buf_1 output938 (.A(net1387),
+     .X(rlen[0]));
+  sky130_fd_sc_hs__buf_1 output939 (.A(net1388),

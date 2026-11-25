@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -12885,6 +12885,10 @@
+  wire [2:0] \dynamic_node_top.west_output.current_route_connection ;
+  wire [2:0] \dynamic_node_top.west_output.space.count_f ;
+ 
++ // Negative SEC test: validOut_N is inverted.
++ wire kf_negative_orig_driver;
++ INV_X1 kf_negative_inverter (.A(kf_negative_orig_driver),
++    .ZN(validOut_N));
+  CLKBUF_X3 clkbuf_0_clk (.A(clk),
+     .Z(clknet_0_clk));
+  CLKBUF_X3 clkbuf_4_0_0_clk (.A(clknet_0_clk),
+@@ -14621,7 +14625,7 @@
+  BUF_X2 output1006 (.A(net1006),
+     .Z(dataOut_P[63]));
+  BUF_X4 output1007 (.A(net3062),
+-    .Z(validOut_N));
++    .Z(kf_negative_orig_driver));
+  BUF_X2 output1008 (.A(net3067),
+     .Z(validOut_E));
+  BUF_X2 output1009 (.A(net1009),

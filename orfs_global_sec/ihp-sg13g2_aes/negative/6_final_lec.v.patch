@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -17771,6 +17771,10 @@
+  wire [31:0] w2;
+  wire [31:0] w3;
+ 
++ // Negative SEC test: done is inverted.
++ wire kf_negative_orig_driver;
++ sg13g2_inv_1 kf_negative_inverter (.A(kf_negative_orig_driver),
++    .Y(done));
+  sg13g2_buf_16 clkbuf_0_clk (.X(clknet_0_clk),
+     .A(clk));
+  sg13g2_buf_16 clkbuf_4_0_0_clk (.X(clknet_4_0_0_clk),
+@@ -18474,7 +18478,7 @@
+  sg13g2_buf_1 input2276 (.A(text_in[127]),
+     .X(net2275));
+  sg13g2_buf_1 output2277 (.A(net2276),
+-    .X(done));
++    .X(kf_negative_orig_driver));
+  sg13g2_buf_1 output2278 (.A(net2277),
+     .X(text_out[0]));
+  sg13g2_buf_1 output2279 (.A(net2278),

@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -117390,6 +117390,10 @@
+  wire clknet_leaf_714_clk_i_regs;
+  wire clknet_leaf_713_clk_i_regs;
+ 
++ // Negative SEC test: cvxif_req_o[256] is inverted.
++ wire kf_negative_orig_driver;
++ INVx1_ASAP7_75t_R kf_negative_inverter (.A(kf_negative_orig_driver),
++    .Y(cvxif_req_o[256]));
+  \ALU_34_0_32_0_34_unused_CO[32:0]_Y_HAN_CARLSON  _094402_ (.A({_022547_,
+     _022546_,
+     _022545_,
+@@ -486268,7 +486272,7 @@
+  BUFx3_ASAP7_75t_L output8316 (.A(net8352),
+     .Y(cvxif_req_o[255]));
+  BUFx3_ASAP7_75t_L output8317 (.A(net41043),
+-    .Y(cvxif_req_o[256]));
++    .Y(kf_negative_orig_driver));
+  BUFx3_ASAP7_75t_L output8318 (.A(net8195),
+     .Y(cvxif_req_o[25]));
+  BUFx3_ASAP7_75t_L output8319 (.A(net8196),

@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -8901,6 +8901,10 @@
+  wire net1814;
+  wire net1815;
+ 
++ // Negative SEC test: memwrite is inverted.
++ wire kf_negative_orig_driver;
++ INVx1_ASAP7_75t_R kf_negative_inverter (.A(kf_negative_orig_driver),
++    .Y(memwrite));
+  HAxp5_ASAP7_75t_R _07775_ (.A(_03163_),
+     .B(_03165_),
+     .CON(_01056_),
+@@ -36049,7 +36053,7 @@
+  BUFx3_ASAP7_75t_R output134 (.A(net133),
+     .Y(dataadr[9]));
+  BUFx3_ASAP7_75t_R output135 (.A(net2217),
+-    .Y(memwrite));
++    .Y(kf_negative_orig_driver));
+  BUFx3_ASAP7_75t_R output136 (.A(net135),
+     .Y(pc[0]));
+  BUFx3_ASAP7_75t_R output137 (.A(net136),

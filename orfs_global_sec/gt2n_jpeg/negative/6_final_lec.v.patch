@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -98430,6 +98430,10 @@
+  wire net24029;
+  wire net17732;
+ 
++ // Negative SEC test: qnt_cnt[5] is inverted.
++ wire kf_negative_orig_driver;
++ gt2_6t_inv_x1_w31_lvt kf_negative_inverter (.A(kf_negative_orig_driver),
++    .Y(qnt_cnt[5]));
+  gt2_6t_decapcc_w31_lvt FILLER_0_1 ();
+  gt2_6t_decapcc_w31_elvt FILLER_0_1005 ();
+  gt2_6t_decapcc_w31_elvt FILLER_0_1007 ();
+@@ -717999,7 +718003,7 @@
+  gt2_6t_buf_x1_w31_ulvt output8739 (.A(net8738),
+     .Y(qnt_cnt[4]));
+  gt2_6t_buf_x1_w31_ulvt output8740 (.A(net8739),
+-    .Y(qnt_cnt[5]));
++    .Y(kf_negative_orig_driver));
+  gt2_6t_buf_x1_w31_ulvt output8741 (.A(net8740),
+     .Y(rlen[0]));
+  gt2_6t_buf_x1_w31_ulvt output8742 (.A(net8741),

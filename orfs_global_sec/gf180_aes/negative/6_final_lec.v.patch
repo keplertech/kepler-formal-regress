@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -18223,6 +18223,10 @@
+  wire net6813;
+  wire net6814;
+ 
++ // Negative SEC test: done is inverted.
++ wire kf_negative_orig_driver;
++ gf180mcu_fd_sc_mcu9t5v0__inv_1 kf_negative_inverter (.I(kf_negative_orig_driver),
++    .ZN(done));
+  gf180mcu_fd_sc_mcu9t5v0__clkinv_4 _14749_ (.I(\sa03_sr[7] ),
+     .ZN(_03030_));
+  gf180mcu_fd_sc_mcu9t5v0__inv_8 _14750_ (.I(\sa03_sr[0] ),
+@@ -65274,7 +65278,7 @@
+     .CLK(clknet_leaf_24_clk),
+     .Q(ld_r));
+  gf180mcu_fd_sc_mcu9t5v0__buf_2 output259 (.I(net259),
+-    .Z(done));
++    .Z(kf_negative_orig_driver));
+  gf180mcu_fd_sc_mcu9t5v0__buf_2 output260 (.I(net260),
+     .Z(text_out[0]));
+  gf180mcu_fd_sc_mcu9t5v0__buf_2 output261 (.I(net261),

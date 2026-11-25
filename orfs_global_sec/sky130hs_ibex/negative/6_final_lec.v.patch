@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -14514,6 +14514,10 @@
+  wire net2950;
+  wire net2951;
+ 
++ // Negative SEC test: core_sleep_o is inverted.
++ wire kf_negative_orig_driver;
++ sky130_fd_sc_hs__inv_1 kf_negative_inverter (.A(kf_negative_orig_driver),
++    .Y(core_sleep_o));
+  sky130_fd_sc_hs__mux4_1 _10866_ (.A0(\gen_regfile_ff.register_file_i.rf_reg[158] ),
+     .A1(\gen_regfile_ff.register_file_i.rf_reg[190] ),
+     .A2(\gen_regfile_ff.register_file_i.rf_reg[222] ),
+@@ -63173,7 +63177,7 @@
+     .RESET_B(net4160),
+     .CLK(clknet_leaf_6_clk));
+  sky130_fd_sc_hs__buf_1 output157 (.A(net3602),
+-    .X(core_sleep_o));
++    .X(kf_negative_orig_driver));
+  sky130_fd_sc_hs__buf_1 output158 (.A(net157),
+     .X(data_addr_o[10]));
+  sky130_fd_sc_hs__buf_1 output159 (.A(net3124),

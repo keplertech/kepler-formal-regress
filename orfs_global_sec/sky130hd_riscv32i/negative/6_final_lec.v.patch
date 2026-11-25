@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -5465,6 +5465,10 @@
+  wire net1322;
+  wire net1323;
+ 
++ // Negative SEC test: memread is inverted.
++ wire kf_negative_orig_driver;
++ sky130_fd_sc_hd__inv_1 kf_negative_inverter (.A(kf_negative_orig_driver),
++    .Y(memread));
+  sky130_fd_sc_hd__nand3b_1 _3779_ (.A_N(net58),
+     .B(net43),
+     .C(net32),
+@@ -25336,7 +25340,7 @@
+  sky130_fd_sc_hd__buf_1 output129 (.A(net128),
+     .X(aluout[9]));
+  sky130_fd_sc_hd__buf_1 output130 (.A(net129),
+-    .X(memread));
++    .X(kf_negative_orig_driver));
+  sky130_fd_sc_hd__buf_1 output131 (.A(net130),
+     .X(memwrite));
+  sky130_fd_sc_hd__buf_1 output132 (.A(net131),

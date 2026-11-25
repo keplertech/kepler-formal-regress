@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -355,6 +355,10 @@
+  wire clknet_2_2__leaf_clk;
+  wire clknet_2_3__leaf_clk;
+ 
++ // Negative SEC test: busy is inverted.
++ wire kf_negative_orig_driver;
++ gf180mcu_fd_sc_mcu9t5v0__inv_1 kf_negative_inverter (.I(kf_negative_orig_driver),
++    .ZN(busy));
+  gf180mcu_fd_sc_mcu9t5v0__clkinv_2 _268_ (.I(\bit_cnt[0] ),
+     .ZN(_004_));
+  gf180mcu_fd_sc_mcu9t5v0__clkinv_2 _269_ (.I(\bit_cnt[1] ),
+@@ -1427,7 +1431,7 @@
+     .CLK(clknet_2_2__leaf_clk),
+     .Q(net30));
+  gf180mcu_fd_sc_mcu9t5v0__buf_2 output20 (.I(net20),
+-    .Z(busy));
++    .Z(kf_negative_orig_driver));
+  gf180mcu_fd_sc_mcu9t5v0__buf_2 output21 (.I(net21),
+     .Z(frame_error));
+  gf180mcu_fd_sc_mcu9t5v0__buf_2 output22 (.I(net22),

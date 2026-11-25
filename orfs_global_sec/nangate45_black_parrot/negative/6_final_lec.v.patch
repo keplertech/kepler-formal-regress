@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -237634,6 +237634,10 @@
+  wire net5326;
+  wire net5327;
+ 
++ // Negative SEC test: mem_cmd_v_o[0] is inverted.
++ wire kf_negative_orig_driver;
++ INV_X1 kf_negative_inverter (.A(kf_negative_orig_driver),
++    .ZN(mem_cmd_v_o[0]));
+  INV_X4 _14309_ (.A(net26526),
+     .ZN(_03591_));
+  NOR2_X1 _14311_ (.A1(_03591_),
+@@ -929703,7 +929707,7 @@
+  BUF_X1 output5932 (.A(net5931),
+     .Z(mem_cmd_o[9]));
+  BUF_X1 output5933 (.A(net5932),
+-    .Z(mem_cmd_v_o[0]));
++    .Z(kf_negative_orig_driver));
+  BUF_X1 output5934 (.A(net5933),
+     .Z(mem_data_cmd_o[0]));
+  BUF_X1 output5935 (.A(net5934),

@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -16960,6 +16960,10 @@
+  wire net1880;
+  wire net1972;
+ 
++ // Negative SEC test: core_sleep_o is inverted.
++ wire kf_negative_orig_driver;
++ INV_X1 kf_negative_inverter (.A(kf_negative_orig_driver),
++    .ZN(core_sleep_o));
+  INV_X1 _14554_ (.A(_00420_),
+     .ZN(_07590_));
+  MUX2_X1 _14564_ (.A(\gen_regfile_ff.register_file_i.rf_reg[670] ),
+@@ -71220,7 +71224,7 @@
+  BUF_X2 max_cap2729 (.A(net185),
+     .Z(net2728));
+  BUF_X1 output157 (.A(net156),
+-    .Z(core_sleep_o));
++    .Z(kf_negative_orig_driver));
+  BUF_X1 output158 (.A(net2098),
+     .Z(data_addr_o[10]));
+  BUF_X1 output159 (.A(net2111),

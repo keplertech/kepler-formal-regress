@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -14879,6 +14879,10 @@
+  wire net4911;
+  wire net4912;
+ 
++ // Negative SEC test: done is inverted.
++ wire kf_negative_orig_driver;
++ sky130_fd_sc_hd__inv_1 kf_negative_inverter (.A(kf_negative_orig_driver),
++    .Y(done));
+  sky130_fd_sc_hd__ha_1 _11015_ (.A(_00010_),
+     .B(_00000_),
+     .COUT(_00001_),
+@@ -58785,7 +58789,7 @@
+     .Q(ld_r),
+     .CLK(clknet_leaf_9_clk));
+  sky130_fd_sc_hd__buf_1 output259 (.A(net259),
+-    .X(done));
++    .X(kf_negative_orig_driver));
+  sky130_fd_sc_hd__buf_1 output260 (.A(net260),
+     .X(text_out[0]));
+  sky130_fd_sc_hd__buf_1 output261 (.A(net261),

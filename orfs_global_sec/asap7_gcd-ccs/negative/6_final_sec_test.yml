@@ -1,0 +1,13 @@
+format: verilog
+verification: sec
+sec_engine: pdr
+input_paths:
+  - ../1_synth_lec.v
+  - ./6_final_lec.v
+liberty_files:
+ - ../asap7sc7p5t_AO_RVT_FF_ccs_211120.lib.gz
+ - ../asap7sc7p5t_INVBUF_RVT_FF_ccs_220122.lib.gz
+ - ../asap7sc7p5t_OA_RVT_FF_ccs_211120.lib.gz
+ - ../asap7sc7p5t_SIMPLE_RVT_FF_ccs_211120.lib.gz
+ - ../asap7sc7p5t_SEQ_RVT_FF_ccs_220123.lib
+log_file: ./6_final_sec_check.log

@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -501,6 +501,10 @@
+  wire [15:0] \dpath.a_reg$out ;
+  wire [15:0] \dpath.b_reg_out ;
+ 
++ // Negative SEC test: req_rdy is inverted.
++ wire kf_negative_orig_driver;
++ sg13g2_inv_1 kf_negative_inverter (.A(kf_negative_orig_driver),
++    .Y(req_rdy));
+  sg13g2_buf_8 clkbuf_0_clk (.A(clk),
+     .X(clknet_0_clk));
+  sg13g2_buf_8 clkbuf_3_0__f_clk (.A(clknet_0_clk),
+@@ -596,7 +600,7 @@
+  sg13g2_buf_1 input99 (.A(req_msg[29]),
+     .X(net98));
+  sg13g2_buf_1 output105 (.A(net341),
+-    .X(req_rdy));
++    .X(kf_negative_orig_driver));
+  sg13g2_buf_1 output106 (.A(net105),
+     .X(resp_msg[0]));
+  sg13g2_buf_1 output107 (.A(net106),

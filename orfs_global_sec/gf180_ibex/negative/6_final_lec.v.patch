@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -13142,6 +13142,10 @@
+  wire net1911;
+  wire net1912;
+ 
++ // Negative SEC test: core_sleep_o is inverted.
++ wire kf_negative_orig_driver;
++ gf180mcu_fd_sc_mcu9t5v0__inv_1 kf_negative_inverter (.I(kf_negative_orig_driver),
++    .ZN(core_sleep_o));
+  gf180mcu_fd_sc_mcu9t5v0__addf_1 _11527_ (.A(_06027_),
+     .B(_05862_),
+     .CI(_10359_),
+@@ -58025,7 +58029,7 @@
+     .CLK(clknet_leaf_21__05940_),
+     .Q(_01237_));
+  gf180mcu_fd_sc_mcu9t5v0__buf_2 output166 (.I(net174),
+-    .Z(core_sleep_o));
++    .Z(kf_negative_orig_driver));
+  gf180mcu_fd_sc_mcu9t5v0__buf_2 output167 (.I(net2076),
+     .Z(data_addr_o[10]));
+  gf180mcu_fd_sc_mcu9t5v0__buf_2 output168 (.I(net2087),

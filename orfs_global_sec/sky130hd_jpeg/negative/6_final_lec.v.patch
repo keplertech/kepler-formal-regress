@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -43224,6 +43224,10 @@
+  wire clknet_leaf_146_clk;
+  wire clknet_leaf_151_clk;
+ 
++ // Negative SEC test: qnt_cnt[5] is inverted.
++ wire kf_negative_orig_driver;
++ sky130_fd_sc_hd__inv_1 kf_negative_inverter (.A(kf_negative_orig_driver),
++    .Y(qnt_cnt[5]));
+  sky130_fd_sc_hd__inv_1 _35215_ (.A(\qnr.divider.divider.d_pipe[11][12] ),
+     .Y(_08147_));
+  sky130_fd_sc_hd__a21o_1 _35216_ (.A1(_07938_),
+@@ -160893,7 +160897,7 @@
+  sky130_fd_sc_hd__buf_1 output49 (.A(net48),
+     .X(qnt_cnt[4]));
+  sky130_fd_sc_hd__buf_1 output50 (.A(net49),
+-    .X(qnt_cnt[5]));
++    .X(kf_negative_orig_driver));
+  sky130_fd_sc_hd__buf_1 output51 (.A(net50),
+     .X(rlen[0]));
+  sky130_fd_sc_hd__buf_1 output52 (.A(net51),

@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -631,6 +631,10 @@
+  wire net330;
+  wire net331;
+ 
++ // Negative SEC test: req_rdy is inverted.
++ wire kf_negative_orig_driver;
++ gt2_6t_inv_x1_w31_lvt kf_negative_inverter (.A(kf_negative_orig_driver),
++    .Y(req_rdy));
+  gt2_6t_decapcc_w31_lvt FILLER_0_1 ();
+  gt2_6t_decapcc_w31_hvt FILLER_0_100 ();
+  gt2_6t_filler_w31_hvt FILLER_0_102 ();
+@@ -5923,7 +5927,7 @@
+  gt2_6t_buf_x1_w31_ulvt input99 (.A(net306),
+     .Y(net98));
+  gt2_6t_buf_x1_w31_elvt output106 (.A(net283),
+-    .Y(req_rdy));
++    .Y(kf_negative_orig_driver));
+  gt2_6t_buf_x1_w31_ulvt output107 (.A(net106),
+     .Y(resp_msg[0]));
+  gt2_6t_buf_x1_w31_elvt output108 (.A(net107),

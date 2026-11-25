@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -38208,6 +38208,10 @@
+  wire net16476;
+  wire \icache_1/net16479 ;
+ 
++ // Negative SEC test: bp_fe_cmd_ready_o is inverted.
++ wire kf_negative_orig_driver;
++ INV_X1 kf_negative_inverter (.A(kf_negative_orig_driver),
++    .ZN(bp_fe_cmd_ready_o));
+  INV_X1 _06306_ (.A(net1071),
+     .ZN(_00960_));
+  NOR3_X2 _06308_ (.A1(net1072),
+@@ -161354,7 +161358,7 @@
+  BUF_X4 max_cap16147 (.A(\bp_fe_pc_gen_1.genblk1_branch_prediction_1.btb_1.idx_r_i[0] ),
+     .Z(net16131));
+  BUF_X1 output2238 (.A(net2237),
+-    .Z(bp_fe_cmd_ready_o));
++    .Z(kf_negative_orig_driver));
+  BUF_X1 output2239 (.A(net2238),
+     .Z(bp_fe_queue_o[100]));
+  BUF_X1 output2240 (.A(net2239),

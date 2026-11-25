@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -91762,6 +91762,10 @@
+  wire net4317;
+  wire net4318;
+ 
++ // Negative SEC test: qnt_cnt[5] is inverted.
++ wire kf_negative_orig_driver;
++ sg13g2_inv_1 kf_negative_inverter (.A(kf_negative_orig_driver),
++    .Y(qnt_cnt[5]));
+  sg13g2_inv_1 _132049_ (.Y(_119049_),
+     .A(net51856));
+  sg13g2_nand2_1 _132102_ (.Y(_119609_),
+@@ -328850,7 +328854,7 @@
+  sg13g2_buf_1 output4355 (.A(net4354),
+     .X(qnt_cnt[4]));
+  sg13g2_buf_1 output4356 (.A(net4355),
+-    .X(qnt_cnt[5]));
++    .X(kf_negative_orig_driver));
+  sg13g2_buf_1 output4357 (.A(net4356),
+     .X(rlen[0]));
+  sg13g2_buf_1 output4358 (.A(net4357),

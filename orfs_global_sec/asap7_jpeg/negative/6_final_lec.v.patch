@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -52758,6 +52758,10 @@
+  wire [3:0] \rle.rz4.rlen ;
+  wire [3:0] \rle.rz4.size ;
+ 
++ // Negative SEC test: douten is inverted.
++ wire kf_negative_orig_driver;
++ INVx1_ASAP7_75t_R kf_negative_inverter (.A(kf_negative_orig_driver),
++    .Y(douten));
+  BUFx24_ASAP7_75t_R clkbuf_0_clk (.A(clk),
+     .Y(clknet_0_clk));
+  BUFx24_ASAP7_75t_R clkbuf_2_0_0_clk (.A(clknet_0_clk),
+@@ -54018,7 +54022,7 @@
+  BUFx3_ASAP7_75t_R output6200 (.A(net6200),
+     .Y(amp[10]));
+  BUFx3_ASAP7_75t_R output6201 (.A(net6201),
+-    .Y(douten));
++    .Y(kf_negative_orig_driver));
+  BUFx3_ASAP7_75t_R place20930 (.A(n29914),
+     .Y(net20930));
+  BUFx3_ASAP7_75t_R place20931 (.A(n17000),

@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -11868,6 +11868,10 @@
+  wire [31:0] w2;
+  wire [31:0] w3;
+ 
++ // Negative SEC test: done is inverted.
++ wire kf_negative_orig_driver;
++ INVx1_ASAP7_75t_L kf_negative_inverter (.A(kf_negative_orig_driver),
++    .Y(done));
+  BUFx16f_ASAP7_75t_L clkbuf_0_clk (.A(clk),
+     .Y(clknet_0_clk));
+  BUFx16f_ASAP7_75t_L clkbuf_1_0__f_clk (.A(clknet_0_clk),
+@@ -12473,7 +12477,7 @@
+  BUFx3_ASAP7_75t_L input1301 (.A(text_in[127]),
+     .Y(net1301));
+  BUFx3_ASAP7_75t_L output1302 (.A(net1302),
+-    .Y(done));
++    .Y(kf_negative_orig_driver));
+  BUFx3_ASAP7_75t_L output1303 (.A(net1303),
+     .Y(text_out[0]));
+  BUFx3_ASAP7_75t_L output1304 (.A(net1304),

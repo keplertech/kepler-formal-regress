@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -184436,6 +184436,10 @@
+  wire \issue_stage_i.i_scoreboard/mem_q[99] ;
+  wire \issue_stage_i.i_scoreboard/mem_q[9] ;
+ 
++ // Negative SEC test: axi_req_o[277] is inverted.
++ wire kf_negative_orig_driver;
++ INV_X1 kf_negative_inverter (.A(kf_negative_orig_driver),
++    .ZN(axi_req_o[277]));
+  NAND3_X2 _05378_ (.A1(\fetch_entry_if_id[104] ),
+     .A2(fetch_valid_if_id),
+     .A3(\id_stage_i.instr_realigner_i.N1137 ),
+@@ -782015,7 +782019,7 @@
+  BUF_X1 output3406 (.A(net3405),
+     .Z(axi_req_o[276]));
+  BUF_X1 output3407 (.A(net3406),
+-    .Z(axi_req_o[277]));
++    .Z(kf_negative_orig_driver));
+  BUF_X1 output3408 (.A(net3407),
+     .Z(axi_req_o[31]));
+  BUF_X1 output3409 (.A(net3408),

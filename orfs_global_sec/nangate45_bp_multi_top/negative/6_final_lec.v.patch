@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -22114,6 +22114,10 @@
+  wire delaynet_1_CLK;
+  wire delaynet_2_CLK;
+ 
++ // Negative SEC test: cce_inst_boot_rom_addr_o[7] is inverted.
++ wire kf_negative_orig_driver;
++ INV_X1 kf_negative_inverter (.A(kf_negative_orig_driver),
++    .ZN(cce_inst_boot_rom_addr_o[7]));
+  INV_X1 _12509_ (.A(net11167),
+     .ZN(_07442_));
+  INV_X1 _12510_ (.A(\me.genblk1_0__bp_cce_top.cce_mem_cmd_fifo.mem_1r1w.synth.w_addr_i[0] ),
+@@ -76742,7 +76746,7 @@
+  BUF_X1 output2393 (.A(net2365),
+     .Z(cce_inst_boot_rom_addr_o[6]));
+  BUF_X1 output2394 (.A(net2366),
+-    .Z(cce_inst_boot_rom_addr_o[7]));
++    .Z(kf_negative_orig_driver));
+  BUF_X1 output2395 (.A(net2367),
+     .Z(mem_cmd_o[0]));
+  BUF_X1 output2396 (.A(net2368),

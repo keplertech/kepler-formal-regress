@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -15753,6 +15753,10 @@
+  wire clknet_leaf_13_clk;
+  wire clknet_leaf_15_clk;
+ 
++ // Negative SEC test: done is inverted.
++ wire kf_negative_orig_driver;
++ gt2_6t_inv_x1_w31_lvt kf_negative_inverter (.A(kf_negative_orig_driver),
++    .Y(done));
+  gt2_6t_decapcc_w31_lvt FILLER_0_1 ();
+  gt2_6t_decapcc_w31_lvt FILLER_0_101 ();
+  gt2_6t_decapcc_w31_lvt FILLER_0_103 ();
+@@ -148094,7 +148098,7 @@
+  gt2_6t_tiehigh_w31_lvt \ld_r$_DFF_P__11  (.Y(net10));
+  gt2_6t_tiehigh_w31_lvt \ld_r$_DFF_P__12  (.Y(net11));
+  gt2_6t_buf_x1_w31_ulvt output1383 (.A(net1382),
+-    .Y(done));
++    .Y(kf_negative_orig_driver));
+  gt2_6t_buf_x1_w31_ulvt output1384 (.A(net1383),
+     .Y(text_out[0]));
+  gt2_6t_buf_x1_w31_ulvt output1385 (.A(net1384),

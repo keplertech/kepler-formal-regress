@@ -1,2 +1,5 @@
 *.log
 miter_log_*.txt
+*.rej
+*.orig
+*/negative/6_final_lec.v

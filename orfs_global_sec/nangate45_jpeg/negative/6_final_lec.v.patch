@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -71887,6 +71887,10 @@
+  wire net12303;
+  wire net12309;
+ 
++ // Negative SEC test: qnt_cnt[5] is inverted.
++ wire kf_negative_orig_driver;
++ INV_X1 kf_negative_inverter (.A(kf_negative_orig_driver),
++    .ZN(qnt_cnt[5]));
+  NAND2_X4 _064150_ (.A1(_000013_),
+     .A2(_000012_),
+     .ZN(_013318_));
+@@ -253097,7 +253101,7 @@
+  BUF_X1 output37 (.A(net36),
+     .Z(qnt_cnt[4]));
+  BUF_X1 output38 (.A(net37),
+-    .Z(qnt_cnt[5]));
++    .Z(kf_negative_orig_driver));
+  BUF_X1 output39 (.A(net38),
+     .Z(rlen[0]));
+  BUF_X1 output40 (.A(net39),

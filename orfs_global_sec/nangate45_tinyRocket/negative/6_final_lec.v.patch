@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -34058,6 +34058,10 @@
+  wire \frontend/tlb.pmp._T_553[8] ;
+  wire \frontend/tlb.pmp._T_553[9] ;
+ 
++ // Negative SEC test: auto_tl_master_xing_out_a_valid is inverted.
++ wire kf_negative_orig_driver;
++ INV_X1 kf_negative_inverter (.A(kf_negative_orig_driver),
++    .ZN(auto_tl_master_xing_out_a_valid));
+  XNOR2_X1 _2138_ (.A(\buffer.Queue._T_address__T_18_addr ),
+     .B(\buffer.Queue._T_address__T_10_addr ),
+     .ZN(_0695_));
+@@ -137130,7 +137134,7 @@
+  BUF_X1 output306 (.A(net305),
+     .Z(auto_tl_master_xing_out_a_bits_source));
+  BUF_X1 output307 (.A(net306),
+-    .Z(auto_tl_master_xing_out_a_valid));
++    .Z(kf_negative_orig_driver));
+  BUF_X1 output308 (.A(net307),
+     .Z(auto_tl_master_xing_out_d_ready));
+  BUF_X1 output309 (.A(net308),

@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -13315,6 +13315,10 @@
+  wire net2504;
+  wire net2505;
+ 
++ // Negative SEC test: io_out[63] is inverted.
++ wire kf_negative_orig_driver;
++ INVx1_ASAP7_75t_R kf_negative_inverter (.A(kf_negative_orig_driver),
++    .Y(io_out[63]));
+  HAxp5_ASAP7_75t_R _5207_ (.A(net2185),
+     .B(net2258),
+     .CON(_1637_),
+@@ -49309,7 +49313,7 @@
+  BUFx3_ASAP7_75t_R output231 (.A(net230),
+     .Y(io_out[62]));
+  BUFx3_ASAP7_75t_R output232 (.A(net231),
+-    .Y(io_out[63]));
++    .Y(kf_negative_orig_driver));
+  BUFx3_ASAP7_75t_R output233 (.A(net232),
+     .Y(io_out[6]));
+  BUFx3_ASAP7_75t_R output234 (.A(net233),

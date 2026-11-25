@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -35038,6 +35038,10 @@
+  wire net5926;
+  wire net5932;
+ 
++ // Negative SEC test: qnt_cnt[5] is inverted.
++ wire kf_negative_orig_driver;
++ gf180mcu_fd_sc_mcu9t5v0__inv_1 kf_negative_inverter (.I(kf_negative_orig_driver),
++    .ZN(qnt_cnt[5]));
+  ALU_25_0_20_0_25_unused_CO_X_HAN_CARLSON _32967_ (.A({_15452_,
+     _15451_,
+     _15450_,
+@@ -130264,7 +130268,7 @@
+  gf180mcu_fd_sc_mcu9t5v0__buf_2 output936 (.I(net1385),
+     .Z(qnt_cnt[4]));
+  gf180mcu_fd_sc_mcu9t5v0__buf_2 output937 (.I(net1386),
+-    .Z(qnt_cnt[5]));
++    .Z(kf_negative_orig_driver));
+  gf180mcu_fd_sc_mcu9t5v0__buf_2 output938 (.I(net1387),
+     .Z(rlen[0]));
+  gf180mcu_fd_sc_mcu9t5v0__buf_2 output939 (.I(net1388),

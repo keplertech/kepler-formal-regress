@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -17755,6 +17755,10 @@
+  wire clknet_leaf_67__06180_;
+  wire clknet_leaf_73__06180_;
+ 
++ // Negative SEC test: core_sleep_o is inverted.
++ wire kf_negative_orig_driver;
++ sg13g2_inv_1 kf_negative_inverter (.A(kf_negative_orig_driver),
++    .Y(core_sleep_o));
+  sg13g2_tielo _14520__1 (.L_LO(alert_major_o));
+  sg13g2_tielo _14521__2 (.L_LO(alert_minor_o));
+  sg13g2_tielo _14522__3 (.L_LO(data_addr_o[0]));
+@@ -74612,7 +74616,7 @@
+     .Q(_00185_),
+     .CLK(clknet_leaf_24__06180_));
+  sg13g2_buf_1 output440 (.A(net448),
+-    .X(core_sleep_o));
++    .X(kf_negative_orig_driver));
+  sg13g2_buf_1 output441 (.A(net7084),
+     .X(data_addr_o[10]));
+  sg13g2_buf_1 output442 (.A(net7083),

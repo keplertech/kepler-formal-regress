@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -14895,6 +14895,10 @@
+  wire net5800;
+  wire net5802;
+ 
++ // Negative SEC test: done is inverted.
++ wire kf_negative_orig_driver;
++ INV_X1 kf_negative_inverter (.A(kf_negative_orig_driver),
++    .ZN(done));
+  HA_X1 _11842_ (.A(_00571_),
+     .B(_00557_),
+     .CO(_00558_),
+@@ -58796,7 +58800,7 @@
+  BUF_X2 max_cap8332 (.A(_03599_),
+     .Z(net8332));
+  BUF_X1 output259 (.A(net259),
+-    .Z(done));
++    .Z(kf_negative_orig_driver));
+  BUF_X1 output260 (.A(net260),
+     .Z(text_out[0]));
+  BUF_X1 output261 (.A(net261),

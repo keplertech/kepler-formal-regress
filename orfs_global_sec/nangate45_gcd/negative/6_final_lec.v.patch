@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -701,6 +701,10 @@
+  wire net431;
+  wire net445;
+ 
++ // Negative SEC test: req_rdy is inverted.
++ wire kf_negative_orig_driver;
++ INV_X1 kf_negative_inverter (.A(kf_negative_orig_driver),
++    .ZN(req_rdy));
+  INV_X1 _496_ (.A(\dpath.a_lt_b$in0[4] ),
+     .ZN(_051_));
+  INV_X1 _497_ (.A(_010_),
+@@ -2372,7 +2376,7 @@
+  BUF_X1 input9 (.A(req_msg[17]),
+     .Z(net9));
+  BUF_X1 output36 (.A(net266),
+-    .Z(req_rdy));
++    .Z(kf_negative_orig_driver));
+  BUF_X1 output37 (.A(net37),
+     .Z(resp_msg[0]));
+  BUF_X1 output38 (.A(net38),

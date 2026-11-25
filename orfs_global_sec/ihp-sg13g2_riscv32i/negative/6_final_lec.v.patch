@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -10601,6 +10601,10 @@
+  wire net8498;
+  wire net8501;
+ 
++ // Negative SEC test: memread is inverted.
++ wire kf_negative_orig_driver;
++ sg13g2_inv_1 kf_negative_inverter (.A(kf_negative_orig_driver),
++    .Y(memread));
+  sg13g2_mux4_1 _06428_ (.S0(net8116),
+     .A0(net7073),
+     .A1(net7041),
+@@ -37816,7 +37820,7 @@
+  sg13g2_buf_1 output1124 (.A(net5489),
+     .X(aluout[9]));
+  sg13g2_buf_1 output1125 (.A(net6770),
+-    .X(memread));
++    .X(kf_negative_orig_driver));
+  sg13g2_buf_1 output1126 (.A(net1125),
+     .X(memwrite));
+  sg13g2_buf_1 output1127 (.A(net7976),

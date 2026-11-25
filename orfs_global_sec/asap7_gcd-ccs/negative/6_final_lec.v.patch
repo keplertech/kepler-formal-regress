@@ -1,0 +1,22 @@
+--- a/6_final_lec.v
++++ b/6_final_lec.v
+@@ -340,6 +340,10 @@
+  wire [15:0] \dpath.a_reg$out ;
+  wire [15:0] \dpath.b_reg_out ;
+ 
++ // Negative SEC test: req_rdy is inverted.
++ wire kf_negative_orig_driver;
++ INVx1_ASAP7_75t_R kf_negative_inverter (.A(kf_negative_orig_driver),
++    .Y(req_rdy));
+  BUFx2_ASAP7_75t_R clkbuf_0_clk (.A(clk),
+     .Y(clknet_0_clk));
+  BUFx2_ASAP7_75t_R clkbuf_2_0__f_clk (.A(clknet_0_clk),
+@@ -424,7 +428,7 @@
+  BUFx3_ASAP7_75t_R input78 (.A(resp_rdy),
+     .Y(net78));
+  BUFx3_ASAP7_75t_R output79 (.A(net79),
+-    .Y(req_rdy));
++    .Y(kf_negative_orig_driver));
+  BUFx3_ASAP7_75t_R output80 (.A(net80),
+     .Y(resp_msg[0]));
+  BUFx3_ASAP7_75t_R output81 (.A(net81),
