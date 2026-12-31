@@ -9,6 +9,7 @@ sec_reset:
       active_value: 0
     - name: rrst_n
       active_value: 0
+  clocks: [clk, clk_uncore]
 sec_encoding: binary
 input_paths:
   -

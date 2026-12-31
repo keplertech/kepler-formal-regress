@@ -9,6 +9,7 @@ sec_reset:
       active_value: 0
     - name: jtag_trst_n
       active_value: 0
+  clocks: [clk]
 sec_encoding: dual_rail_steady
 input_paths:
   -

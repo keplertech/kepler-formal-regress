@@ -7,6 +7,7 @@ sec_reset:
   ports:
     - name: wb_rst_i
       active_value: 1
+  clocks: [mrx_clk_pad_i, mtx_clk_pad_i, wb_clk_i]
 sec_encoding: dual_rail_steady
 input_paths:
   -

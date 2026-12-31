@@ -9,6 +9,7 @@ sec_reset:
       active_value: 0
     - name: jtag_trst_n
       active_value: 0
+  clocks: [clk]
 input_paths:
   - ./1_synth_lec.v
   - ./6_final_lec.v
