@@ -1,6 +1,12 @@
 format: sv2v
 verification: sec
 sec_engine: k_induction
+# Reset as in the simulation of https://github.com/aesc-silicon/i2c-gpio-expander: 100 us at 50 MHz
+sec_reset:
+  cycles: 5000
+  ports:
+    - name: io_reset_PAD
+      active_value: 0
 sec_encoding: binary
 input_paths:
   -

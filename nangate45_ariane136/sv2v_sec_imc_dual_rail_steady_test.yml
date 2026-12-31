@@ -1,6 +1,12 @@
 format: sv2v
 verification: sec
 sec_engine: imc
+# Reset as in the testbench of https://github.com/openhwgroup/cva6
+sec_reset:
+  cycles: 4
+  ports:
+    - name: rst_ni
+      active_value: 0
 sec_encoding: dual_rail_steady
 input_paths:
   -

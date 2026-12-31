@@ -1,6 +1,14 @@
 format: verilog
 verification: sec
 sec_engine: pdr
+# Reset as in the testbench of https://github.com/chipsalliance/Cores-VeeR-EH1
+sec_reset:
+  cycles: 6
+  ports:
+    - name: rst_l
+      active_value: 0
+    - name: jtag_trst_n
+      active_value: 0
 input_paths:
   - ./1_synth_lec.v
   - ./6_final_lec.v

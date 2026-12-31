@@ -6,7 +6,7 @@ sec_reset:
   cycles: 5
   ports:
     - name: reset
-      active_value: 1
+      active_value: 0
 input_paths:
   - ./1_synth_lec.v
   - ./6_final_lec.v

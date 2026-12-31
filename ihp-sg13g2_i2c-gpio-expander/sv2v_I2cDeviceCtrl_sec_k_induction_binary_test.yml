@@ -1,6 +1,12 @@
 format: sv2v
 verification: sec
 sec_engine: k_induction
+# Reset as in the testbench of https://github.com/aesc-silicon/elements-nafarr
+sec_reset:
+  cycles: 5
+  ports:
+    - name: reset
+      active_value: 0
 sec_encoding: binary
 input_paths:
   -

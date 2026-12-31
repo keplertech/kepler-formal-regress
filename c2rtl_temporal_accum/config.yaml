@@ -1,5 +1,11 @@
 format: cc
 verification: sec
+# The design clears its registers in one cycle of its reset
+sec_reset:
+  cycles: 1
+  ports:
+    - name: rst
+      active_value: 1
 max_k: 4
 cc_top: temporal_accum
 cc_block_proto_path: ./src/accum_block.textproto

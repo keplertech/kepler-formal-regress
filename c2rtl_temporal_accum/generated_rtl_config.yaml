@@ -1,5 +1,11 @@
 format: systemverilog
 verification: sec
+# The design clears its registers in one cycle of its reset
+sec_reset:
+  cycles: 1
+  ports:
+    - name: rst
+      active_value: 1
 max_k: 4
 sv_design1_top: temporal_accum
 sv_design2_top: temporal_accum

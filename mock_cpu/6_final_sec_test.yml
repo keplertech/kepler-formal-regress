@@ -1,6 +1,14 @@
 format: verilog
 verification: sec
 sec_engine: pdr
+# Reset as in the testbench mock_cpu_tb.v of this test
+sec_reset:
+  cycles: 10
+  ports:
+    - name: wrst_n
+      active_value: 0
+    - name: rrst_n
+      active_value: 0
 input_paths:
  - ./1_synth_lec.v
  - ./6_final_lec.v

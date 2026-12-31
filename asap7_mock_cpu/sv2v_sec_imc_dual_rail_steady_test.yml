@@ -1,6 +1,14 @@
 format: sv2v
 verification: sec
 sec_engine: imc
+# Reset as in the testbench mock_cpu_tb.v of this test
+sec_reset:
+  cycles: 10
+  ports:
+    - name: wrst_n
+      active_value: 0
+    - name: rrst_n
+      active_value: 0
 sec_encoding: dual_rail_steady
 input_paths:
   -

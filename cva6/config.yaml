@@ -1,6 +1,12 @@
 # Copyright 2026 keplertech.io
 # SPDX-License-Identifier: GPL-3.0-only
 format: systemverilog
+# Reset as in the testbench of https://github.com/openhwgroup/cva6
+sec_reset:
+  cycles: 4
+  ports:
+    - name: rst_ni
+      active_value: 0
 sv_design1_flist: core/Flist.cva6
 sv_design1_top: cva6
 sv_design2_flist: core/Flist.cva6

@@ -1,6 +1,12 @@
 format: sv2v
 verification: sec
 sec_engine: pdr
+# Reset as in the testbench of https://github.com/pulp-platform/mempool
+sec_reset:
+  cycles: 5
+  ports:
+    - name: rst_ni
+      active_value: 0
 sec_encoding: dual_rail_steady
 input_paths:
   -

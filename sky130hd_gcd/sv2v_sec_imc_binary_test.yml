@@ -1,6 +1,12 @@
 format: sv2v
 verification: sec
 sec_engine: imc
+# Reset as in the simulator of https://github.com/cornell-brg/pymtl
+sec_reset:
+  cycles: 2
+  ports:
+    - name: reset
+      active_value: 1
 sec_encoding: binary
 input_paths:
   -

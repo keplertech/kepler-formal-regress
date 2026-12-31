@@ -1,6 +1,12 @@
 # seq_example_config.yaml
 format: systemverilog
 verification: SEC
+# The design clears its registers in one cycle of its reset
+sec_reset:
+  cycles: 1
+  ports:
+    - name: rst
+      active_value: 1
 max_k: 20
 input_paths:
   - seq_design0.sv

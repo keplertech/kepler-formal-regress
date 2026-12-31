@@ -1,6 +1,14 @@
 format: sv2v
 verification: sec
 sec_engine: k_induction
+# Reset as in the testbench of https://github.com/chipsalliance/Cores-VeeR-EH1
+sec_reset:
+  cycles: 6
+  ports:
+    - name: rst_l
+      active_value: 0
+    - name: jtag_trst_n
+      active_value: 0
 sec_encoding: binary
 input_paths:
   -
