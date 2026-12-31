@@ -1,6 +1,12 @@
 format: verilog
 verification: sec
 sec_engine: pdr
+# Reset as in the testbench of https://github.com/lowRISC/ibex
+sec_reset:
+  cycles: 100
+  ports:
+    - name: rst_ni
+      active_value: 0
 input_paths:
   - ../1_synth_lec.v
   - ./6_final_lec.v

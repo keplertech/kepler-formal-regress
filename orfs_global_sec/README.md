@@ -17,11 +17,33 @@ included.
 - The Liberty files (`.lib` or `.lib.gz`) the check reads, including generated
   memory and sub-block libraries.
 - `6_final_sec_test.yml`: the configuration ORFS writes, with every path made
-  relative to the test directory. Macro instances stay under `set_as_boundary`
-  exactly as ORFS lists them.
+  relative to the test directory and, for most designs, a declared reset. Macro
+  instances stay under `set_as_boundary` exactly as ORFS lists them.
 
 Directories are named `<platform>_<design>`. A sub-block's directory is named
 `<platform>_<design>_<block>`.
+
+## Declared resets
+
+45 of the tests, and their negative variants, declare a reset (`sec_reset`).
+ORFS has no reset sequence for its designs, so the pin, its active value and the
+number of clock cycles come from the original repository of each design:
+
+| Design | Reset | Cycles | Source |
+| --- | --- | --- | --- |
+| aes | `rst` = 0 | 4 | testbench of [aes_core](https://github.com/freecores/aes_core) |
+| jpeg | `rst` = 0 | 3 | testbench of [video_systems](https://github.com/freecores/video_systems) |
+| ibex | `rst_ni` = 0 | 100 | testbench of [ibex](https://github.com/lowRISC/ibex) |
+| cva6, ariane133, ariane136 | `rst_ni` = 0 | 4 | testbench of [cva6](https://github.com/openhwgroup/cva6) |
+| black_parrot, bp_be_top, bp_fe_top, bp_multi_top | `reset_i` = 1 | 10 | testbench of [black-parrot](https://github.com/black-parrot/black-parrot) |
+| uart, uart_rx | `rst` = 1 | 2 | testbench of [verilog-uart](https://github.com/alexforencich/verilog-uart) |
+| I2cDeviceCtrl | `reset` = 1 | 5 | testbench of [elements-nafarr](https://github.com/aesc-silicon/elements-nafarr) |
+| tinyRocket | `reset` = 1 | 10 | emulator of [rocket-chip](https://github.com/chipsalliance/rocket-chip) |
+| gcd | `reset` = 1 | 2 | reset of the [PyMTL](https://github.com/cornell-brg/pymtl) simulator, which generated the design |
+
+The other tests declare none. aes_rcon, aes_sbox and the fakeram have no reset
+pin. riscv32i, spi, mock-alu and dynamic_node have one, but no reset sequence for
+the block was found.
 
 ## Negative tests
 
@@ -66,6 +88,9 @@ Kepler Formal) came from the ORFS Docker image
 `make DESIGN_CONFIG=... LEC_CHECK=0` up to and including the final-stage check.
 Every check proved equivalence, both inside the flow and when re-run from these
 directories.
+
+These runs, and those of the negative tests below, were made before the resets were
+declared.
 
 Every negative test was run with the Kepler Formal from that image and with a
 build of kepler-formal `main` at commit `232cf8e` (PDR, dual-rail steady

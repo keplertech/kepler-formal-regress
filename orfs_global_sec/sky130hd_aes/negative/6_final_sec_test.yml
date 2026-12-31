@@ -1,6 +1,12 @@
 format: verilog
 verification: sec
 sec_engine: pdr
+# Reset as in the testbench of https://github.com/freecores/aes_core
+sec_reset:
+  cycles: 4
+  ports:
+    - name: rst
+      active_value: 0
 input_paths:
   - ../1_synth_lec.v
   - ./6_final_lec.v

@@ -1,6 +1,12 @@
 format: verilog
 verification: sec
 sec_engine: pdr
+# Reset as in the testbench of https://github.com/chipsalliance/rocket-chip
+sec_reset:
+  cycles: 10
+  ports:
+    - name: reset
+      active_value: 1
 input_paths:
   - ../1_synth_lec.v
   - ./6_final_lec.v
